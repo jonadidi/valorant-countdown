@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VALORANT — Nouvelle saison</title>
+<style>
+:root{color-scheme:dark;--red:#ff4655}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 0%,#3a1820,#171a20 45%,#0d1015);font-family:Arial,Helvetica,sans-serif;color:#fff}
+main{width:min(850px,100%);padding:clamp(24px,5vw,48px);background:#151a22;border:1px solid #ffffff20;border-top:4px solid var(--red);text-align:center}
+h1{margin:0 0 12px;font-size:clamp(2rem,7vw,4rem);letter-spacing:-.05em}
+.date{margin:0 0 32px;color:#b8bec8}
+.timer{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.unit{padding:clamp(14px,3vw,24px) 8px;background:#0b0e13;border:1px solid #ffffff16}
+.number{display:block;font-size:clamp(2rem,8vw,5rem);font-weight:800;font-variant-numeric:tabular-nums;line-height:1.05}
+.label{display:block;margin-top:10px;color:#aab2bd;font-size:.75rem;letter-spacing:.16em;text-transform:uppercase}
+@media(max-width:520px){.timer{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<main>
+  <h1>VALORANT — NOUVELLE SAISON</h1>
+  <p class="date">6 janvier 2027 · 00h00 (heure belge)</p>
+  <section class="timer">
+    <div class="unit"><strong class="number" id="days">00</strong><span class="label">Jours</span></div>
+    <div class="unit"><strong class="number" id="hours">00</strong><span class="label">Heures</span></div>
+    <div class="unit"><strong class="number" id="minutes">00</strong><span class="label">Minutes</span></div>
+    <div class="unit"><strong class="number" id="seconds">00</strong><span class="label">Secondes</span></div>
+  </section>
+</main>
+<script>
+const target = new Date("2027-01-06T00:00:00+01:00").getTime();
+function update(){
+  const remaining = Math.max(0, Math.floor((target - Date.now()) / 1000));
+  const values = [
+    Math.floor(remaining / 86400),
+    Math.floor((remaining % 86400) / 3600),
+    Math.floor((remaining % 3600) / 60),
+    remaining % 60
+  ];
+  ["days","hours","minutes","seconds"].forEach((id,i) => {
+    document.getElementById(id).textContent = String(values[i]).padStart(2,"0");
+  });
+}
+update();
+setInterval(update,1000);
+</script>
+</body>
+</html>
